@@ -25,7 +25,6 @@ dotfiles/
 ├── jj/config.toml          # Jujutsu VCS → ~/.config/jj/config.toml
 ├── opencode/
 │   ├── opencode.json       # OpenCode config → ~/.config/opencode/opencode.json
-│   ├── oh-my-opencode.json # Agent config → ~/.config/opencode/oh-my-opencode.json
 │   ├── agent/*.md          # Custom agents → ~/.config/opencode/agent/
 │   ├── commands/*.md       # Custom commands → ~/.config/opencode/command/
 │   └── skills/*/           # Custom skills → ~/.config/opencode/skills/

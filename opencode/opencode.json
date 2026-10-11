@@ -27,7 +27,6 @@
     }
   },
   "plugin" : [
-    "oh-my-opencode@latest",
     "opencode-cmux"
   ],
   "provider" : {

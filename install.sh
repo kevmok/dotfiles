@@ -129,7 +129,6 @@ link "$DOTFILES/zed/keymap.json" "$HOME/.config/zed/keymap.json"
 # ─────────────────────────────────────────
 info "Setting up opencode..."
 link "$DOTFILES/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
-link "$DOTFILES/opencode/oh-my-opencode.json" "$HOME/.config/opencode/oh-my-opencode.json"
 
 # OpenCode commands
 for cmd in "$DOTFILES/opencode/commands"/*.md; do
