@@ -1,17 +1,22 @@
 # Load homebrew env
 eval "$(brew shellenv)"
 
-
 # ══════════════════════════════════════════════════════════════════════════════
 # Antidote Plugin Manager
 # ══════════════════════════════════════════════════════════════════════════════
 source ~/.antidote/antidote.zsh
 antidote load ~/dotfiles/zsh/zsh_plugins.txt
 
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+# <<< grok installer <<<
+
 # ------------------------------
-# Initialize completions (required for fzf-tab)
+# Initialize completions: the only compinit call. Add to fpath above this line;
+# call compdef only below it.
 # ------------------------------
-autoload -U compinit
+autoload -Uz compinit
 compinit -C
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -93,7 +98,6 @@ alias sourceme="source $HOME/dotfiles/zsh/.zshrc"
 alias ozsh="zed $HOME/dotfiles/zsh/.zshrc"
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
-
 # ══════════════════════════════════════════════════════════════════════════════
 # FUNCTIONS - Git Workflow
 # ══════════════════════════════════════════════════════════════════════════════
@@ -138,19 +142,26 @@ export PATH=/Users/kevin/.opencode/bin:$PATH
 
 . "$HOME/.local/bin/env"
 
-# Hermes Agent — ensure ~/.local/bin is on PATH
+# Ensure ~/.local/bin is on PATH (browse, node, uv)
 export PATH="$HOME/.local/bin:$PATH"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# >>> grok installer >>>
-export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
-# <<< grok installer <<<
-
 # >>> railway initialize >>>
 source "$HOME/.railway/env"
 # <<< railway initialize <<<
+
+# Entire CLI shell completion
+source <(entire completion zsh)
+
+# bun completions
+[ -s "/Users/kevin/.bun/_bun" ] && source "/Users/kevin/.bun/_bun"
+
+# Base Claude account (no CLAUDE_CONFIG_DIR) authenticates with the API key; other accounts keep their login.
+# ANTHROPIC_API_KEY (from secrets.sh) is hidden from claude so it never prompts; base gets the key via apiKeyHelper.
+claude() {
+  if [[ -z $CLAUDE_CONFIG_DIR ]]; then ANTHROPIC_API_KEY= command claude --settings ~/.claude/base-auth.json "$@"
+  else ANTHROPIC_API_KEY= command claude "$@"; fi
+}
