@@ -54,7 +54,7 @@ PY
     args+=(--skill "$name")
   done
   echo "[+] Installing locked skills from $source: ${skill_names[*]}"
-  "${RUNNER[@]}" "${args[@]}" || echo "[!] Warning: failed to install skills from $source" >&2
+  "${RUNNER[@]}" "${args[@]}" < /dev/null || echo "[!] Warning: failed to install skills from $source" >&2
 done
 
 echo "[+] Locked skills check complete."
