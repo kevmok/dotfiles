@@ -165,3 +165,7 @@ claude() {
   if [[ -z $CLAUDE_CONFIG_DIR ]]; then ANTHROPIC_API_KEY= command claude --settings ~/.claude/base-auth.json "$@"
   else ANTHROPIC_API_KEY= command claude "$@"; fi
 }
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/kevin/.local/bin:$PATH"

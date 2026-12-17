@@ -1,6 +1,6 @@
 [
-	{
-		"command": "globalDictationToggle",
-		"key": "Fn"
-	}
+  {
+    "command": "globalDictationToggle",
+    "key": "Ctrl+Space"
+  }
 ]

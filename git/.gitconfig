@@ -21,3 +21,9 @@
 	default = current
 [fetch]
 	prune = true
+[credential "https://origin.cursor.com/git"]
+	helper = 
+	helper = !/Users/kevin/.local/bin/origin credential-helper
+[credential "https://origin.cursor.com"]
+	helper = 
+	helper = !/Users/kevin/.local/bin/origin credential-helper
