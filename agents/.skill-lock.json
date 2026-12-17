@@ -1,0 +1,294 @@
+{
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed",
+    "claude-code"
+  ],
+  "skills": {
+    "agent-desktop": {
+      "installedAt": "2026-10-31T18:36:16.573Z",
+      "skillFolderHash": "106d618c482e1c851936db53dbff4a6c958ffb34",
+      "skillPath": "skills/agent-desktop/SKILL.md",
+      "source": "vercel-labs/agent-desktop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-desktop.git",
+      "updatedAt": "2026-10-31T18:36:16.573Z"
+    },
+    "agents-sdk": {
+      "installedAt": "2026-09-08T18:55:43.868Z",
+      "skillFolderHash": "6960162efc4b6fea7bae6963a45527a7783901c2",
+      "skillPath": "skills/agents-sdk/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.868Z"
+    },
+    "anatomy": {
+      "installedAt": "2026-10-16T00:43:38.285Z",
+      "skillFolderHash": "e9488296a44211c42701ff71705b7901470ec78f",
+      "skillPath": "SKILL.md",
+      "source": "wheresryan22/anatomy",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wheresryan22/anatomy.git",
+      "updatedAt": "2026-10-16T00:50:53.565Z"
+    },
+    "cinetic": {
+      "installedAt": "2026-10-31T06:20:50.608Z",
+      "skillFolderHash": "08092d4ef16f71b00bbb1b206be686f3ee7fffef",
+      "skillPath": "skills/cinetic/SKILL.md",
+      "source": "Leonxlnx/cinetic",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/cinetic.git",
+      "updatedAt": "2026-10-31T06:20:50.608Z"
+    },
+    "cloudflare": {
+      "installedAt": "2026-09-08T18:55:43.871Z",
+      "skillFolderHash": "34386215892a8255fba7112d1a2a3e5ff40150e8",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.871Z"
+    },
+    "cloudflare-email-service": {
+      "installedAt": "2026-09-08T18:55:43.872Z",
+      "skillFolderHash": "8b632c63261e4658200960df9be24080660ab3e3",
+      "skillPath": "skills/cloudflare-email-service/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.872Z"
+    },
+    "cloudflare-one": {
+      "installedAt": "2026-09-08T18:55:43.872Z",
+      "skillFolderHash": "a8a51a262e27978faa5bf754d2b3529adcac7008",
+      "skillPath": "skills/cloudflare-one/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.872Z"
+    },
+    "cloudflare-one-migrations": {
+      "installedAt": "2026-09-08T18:55:43.872Z",
+      "skillFolderHash": "096965163ff9024abb4f179290fd446249be64e6",
+      "skillPath": "skills/cloudflare-one-migrations/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.872Z"
+    },
+    "demo-video": {
+      "commit": "8e01bf3ef52624018e4a672841a215f1a3aaf0c2",
+      "installedAt": "2026-12-02T17:01:19.925Z",
+      "skillFolderHash": "e80e9ee1a84754f7a909b2ff35b72dbec7ac0521",
+      "skillPath": "skills/demo-video/SKILL.md",
+      "source": "kevmok/screenplay",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kevmok/screenplay.git",
+      "updatedAt": "2026-12-02T19:20:07.154Z"
+    },
+    "design-taste-frontend": {
+      "installedAt": "2026-10-20T23:43:38.341Z",
+      "pluginName": "taste-skill",
+      "skillFolderHash": "2a22452297d559ea5ad97c178879d30ee3ec8022",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "updatedAt": "2026-10-20T23:43:38.341Z"
+    },
+    "durable-objects": {
+      "installedAt": "2026-09-08T18:55:43.873Z",
+      "skillFolderHash": "ca4497e4bfa069d2d06e14440b78c81eccd8c5f0",
+      "skillPath": "skills/durable-objects/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.873Z"
+    },
+    "effect-ts": {
+      "installedAt": "2026-09-18T23:24:32.890Z",
+      "skillFolderHash": "dbc2a06700d0e901d464edfcf0020ab7f6ec0bbd",
+      "skillPath": "skills/effect-ts/SKILL.md",
+      "source": "Effect-TS/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Effect-TS/skills.git",
+      "updatedAt": "2026-09-18T23:24:32.890Z"
+    },
+    "effect-v3-to-v4": {
+      "installedAt": "2026-09-18T23:24:32.893Z",
+      "skillFolderHash": "6af2c1e49e24ec04f6f5d589b151199ae23b6a18",
+      "skillPath": "skills/effect-v3-to-v4/SKILL.md",
+      "source": "Effect-TS/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Effect-TS/skills.git",
+      "updatedAt": "2026-09-18T23:24:32.893Z"
+    },
+    "grilling": {
+      "installedAt": "2026-07-04T20:33:27.347Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "10b0db61f9b3869243db8a1a0ee84f862139b94e",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-07-18T04:18:58.716Z"
+    },
+    "open-pencil": {
+      "installedAt": "2026-10-21T00:58:44.666Z",
+      "skillFolderHash": "1f60c0075033785c3667f4154b3434831d238a53",
+      "skillPath": "skills/open-pencil/SKILL.md",
+      "source": "open-pencil/open-pencil",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/open-pencil/open-pencil.git",
+      "updatedAt": "2026-10-21T00:58:44.666Z"
+    },
+    "sandbox-migrate-to-next": {
+      "installedAt": "2026-09-08T18:55:43.873Z",
+      "skillFolderHash": "6537d349eebd2c5737d556eb333b2a1a679ca94d",
+      "skillPath": "skills/sandbox-migrate-to-next/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.873Z"
+    },
+    "sandbox-next": {
+      "installedAt": "2026-09-08T18:55:43.874Z",
+      "skillFolderHash": "3ef863c36388638fb7823f8735049f8b326f5199",
+      "skillPath": "skills/sandbox-next/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.874Z"
+    },
+    "sandbox-stable": {
+      "installedAt": "2026-09-08T18:55:43.874Z",
+      "skillFolderHash": "44b3c4a6c6bad22c10a7c15f5ff9810a62fd45cc",
+      "skillPath": "skills/sandbox-stable/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.874Z"
+    },
+    "screenplay": {
+      "commit": "0587fe07e203d29b52180c661a53734b47514b48",
+      "installedAt": "2026-12-02T17:01:19.928Z",
+      "skillFolderHash": "087459099d4a58ec200f406b5e55a2d2f64f3ec5",
+      "skillPath": "skills/screenplay/SKILL.md",
+      "source": "kevmok/screenplay",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kevmok/screenplay.git",
+      "updatedAt": "2026-12-02T17:01:19.928Z"
+    },
+    "screenplay-look": {
+      "commit": "0587fe07e203d29b52180c661a53734b47514b48",
+      "installedAt": "2026-12-02T17:01:19.928Z",
+      "skillFolderHash": "7f658dbc251b43516664ee309e455f062a8a03b8",
+      "skillPath": "skills/screenplay-look/SKILL.md",
+      "source": "kevmok/screenplay",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kevmok/screenplay.git",
+      "updatedAt": "2026-12-02T17:01:19.928Z"
+    },
+    "screenplay-scenarios": {
+      "commit": "0587fe07e203d29b52180c661a53734b47514b48",
+      "installedAt": "2026-12-02T17:01:19.929Z",
+      "skillFolderHash": "a03ecf0c7bb117556cdb0aa6eaf544b5ba8dfbfe",
+      "skillPath": "skills/screenplay-scenarios/SKILL.md",
+      "source": "kevmok/screenplay",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kevmok/screenplay.git",
+      "updatedAt": "2026-12-02T17:01:19.929Z"
+    },
+    "simple-english": {
+      "installedAt": "2026-08-25T15:47:09.848Z",
+      "skillFolderHash": "0806647e94afc9714deb25b7ab94c5a339979c4e",
+      "skillPath": "skills/simple-english/SKILL.md",
+      "source": "AminBlg/SimpleEnglish",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/AminBlg/SimpleEnglish.git",
+      "updatedAt": "2026-08-25T15:47:09.848Z"
+    },
+    "socratic-tutor": {
+      "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "installedAt": "2026-12-08T21:42:52.208Z",
+      "ref": "master",
+      "skillFolderHash": "13f2666c7b404ce5a0a4b93a3613b99e415a48bc",
+      "skillPath": "socratic-tutor/SKILL.md",
+      "source": "janestreet/agent_skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/janestreet/agent_skills.git",
+      "updatedAt": "2026-12-08T21:42:52.208Z"
+    },
+    "stageshow": {
+      "installedAt": "2026-11-02T00:10:03.664Z",
+      "skillFolderHash": "5f24a58c1b28ba9d208e576e3c6267ccd1fc1769",
+      "skillPath": "stageshow/SKILL.md",
+      "source": "benjitaylor/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/benjitaylor/skills.git",
+      "updatedAt": "2026-11-02T00:10:03.664Z"
+    },
+    "turnstile-spin": {
+      "installedAt": "2026-09-08T18:55:43.874Z",
+      "skillFolderHash": "e7caf01b8e769234af3e3d4750726aac30b4a624",
+      "skillPath": "skills/turnstile-spin/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.874Z"
+    },
+    "typesafe-ai": {
+      "installedAt": "2026-09-18T23:24:42.877Z",
+      "skillFolderHash": "678c375b883794bf4292715a43acbba5c84681aa",
+      "skillPath": "skills/typesafe-ai/SKILL.md",
+      "source": "typesafe-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/typesafe-ai/skills.git",
+      "updatedAt": "2026-09-18T23:24:42.877Z"
+    },
+    "web-perf": {
+      "installedAt": "2026-09-08T18:55:43.875Z",
+      "skillFolderHash": "c4c15a909ae86c00d4fbf841238bbf56eb505ac8",
+      "skillPath": "skills/web-perf/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.875Z"
+    },
+    "workers-best-practices": {
+      "installedAt": "2026-09-08T18:55:43.875Z",
+      "skillFolderHash": "2b353123539948ca95c757166437c1fc5eefc208",
+      "skillPath": "skills/workers-best-practices/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.875Z"
+    },
+    "wrangler": {
+      "installedAt": "2026-09-08T18:55:43.876Z",
+      "skillFolderHash": "d87d80a0c3f0a3c2d38222b02d459ef85af60320",
+      "skillPath": "skills/wrangler/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-09-08T18:55:43.876Z"
+    }
+  },
+  "version": 3
+}

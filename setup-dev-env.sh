@@ -4,6 +4,9 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 BREWFILE="$DOTFILES_DIR/Brewfile"
 
+# Ensure common user tool dirs are on PATH during bootstrap
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/.opencode/bin:/opt/homebrew/bin:$PATH"
+
 GREEN='\033[0;32m'
 YELLOW='\033[0;33m'
 RED='\033[0;31m'
@@ -20,13 +23,17 @@ Usage: ./setup-dev-env.sh [step]
 Steps:
   prereqs   Install or verify Xcode Command Line Tools and Homebrew
   packages  Install or update baseline Homebrew packages from Brewfile
-  dotfiles  Run dotfiles symlink bootstrap
-  post      Install Bun/OpenCode if missing and finish local setup reminders
+  dotfiles  Run dotfiles symlink/template bootstrap
+  post      Install Antidote, uv, Bun, Node 22/mise, OpenCode, browse, pstack, and locked skills
+  pstack    Bootstrap pstack plugins/marketplaces (Claude, Codex, OpenCode) and sync models
+  skills    Reinstall locked agent skills from agents/.skill-lock.json
 
 Examples:
   ./setup-dev-env.sh           # run all steps in order
   ./setup-dev-env.sh packages  # rerun only package installation
-  ./setup-dev-env.sh dotfiles  # rerun only symlink bootstrap
+  ./setup-dev-env.sh dotfiles  # rerun only dotfiles install
+  ./setup-dev-env.sh pstack    # rerun only pstack plugin bootstrap
+  ./setup-dev-env.sh skills    # rerun only locked skills install
 EOF
 }
 
@@ -90,6 +97,26 @@ run_dotfiles() {
     "$DOTFILES_DIR/install.sh"
 }
 
+install_antidote_if_missing() {
+    if [[ -d "$HOME/.antidote" ]]; then
+        info "Antidote already installed at ~/.antidote"
+        return 0
+    fi
+
+    info "Installing Antidote plugin manager"
+    git clone --depth=1 https://github.com/mattmc3/antidote.git "$HOME/.antidote"
+}
+
+install_uv_if_missing() {
+    if has_cmd uv; then
+        info "uv already installed"
+        return 0
+    fi
+
+    info "Installing uv"
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+}
+
 install_bun_if_missing() {
     if has_cmd bun; then
         info "Bun already installed"
@@ -98,6 +125,25 @@ install_bun_if_missing() {
 
     info "Installing Bun"
     curl -fsSL https://bun.sh/install | bash
+}
+
+install_node_and_mise_tools() {
+    if ! has_cmd mise; then
+        warn "mise not found; skipping Node 22 / mise tool setup (run ./setup-dev-env.sh packages first)"
+        return 0
+    fi
+
+    if has_cmd node && node -v 2>/dev/null | grep -qE '^v22\.'; then
+        info "Node 22 already available ($(node -v))"
+    else
+        info "Installing Node 22 via mise"
+        mise use --global node@22
+    fi
+
+    if [[ -f "$HOME/.config/mise/config.toml" ]]; then
+        info "Ensuring configured mise tools are installed"
+        mise install -y
+    fi
 }
 
 install_opencode_if_missing() {
@@ -110,16 +156,42 @@ install_opencode_if_missing() {
     curl -fsSL https://opencode.ai/install | bash
 }
 
-run_post() {
-    info "Step 4/4: installing non-Brew tools and finishing setup"
+install_browse_if_missing() {
+    if has_cmd browse || [[ -x "$HOME/.local/bin/browse" ]]; then
+        info "browse already installed"
+        return 0
+    fi
 
+    info "Installing OpenCode browse native binary"
+    curl -fsSL https://opencode.ai/browse/install | bash
+}
+
+run_pstack() {
+    info "Bootstrapping pstack plugins and model config"
+    "$DOTFILES_DIR/agents/bootstrap-pstack.sh"
+}
+
+run_skills() {
+    info "Reinstalling locked agent skills from agents/.skill-lock.json"
+    "$DOTFILES_DIR/agents/install-locked-skills.sh"
+}
+
+run_post() {
+    info "Step 4/4: installing non-Brew tools, runtimes, pstack, and locked skills"
+
+    install_antidote_if_missing
+    install_uv_if_missing
     install_bun_if_missing
+    install_node_and_mise_tools
     install_opencode_if_missing
+    install_browse_if_missing
+    run_pstack
+    run_skills
 
     if [[ -f "$DOTFILES_DIR/secrets.sh" ]]; then
         info "secrets.sh already exists"
     else
-        warn "Create and fill secrets: cp "$DOTFILES_DIR/secrets.example" "$DOTFILES_DIR/secrets.sh" && \$EDITOR "$DOTFILES_DIR/secrets.sh""
+        warn "Create and fill secrets: cp \"$DOTFILES_DIR/secrets.example\" \"$DOTFILES_DIR/secrets.sh\" && \$EDITOR \"$DOTFILES_DIR/secrets.sh\""
     fi
 
     if has_cmd gh; then
@@ -128,12 +200,11 @@ run_post() {
         warn "gh is not installed yet; rerun packages after Homebrew is ready"
     fi
 
-    warn "If this is a new Mac, set up SSH for GitHub:"
-    warn "  ssh-keygen -t ed25519 -C \"mok.kevin11@gmail.com\""
-    warn "  /usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519"
-    warn "  gh ssh-key add ~/.ssh/id_ed25519.pub --type authentication --title \"MacBook\""
-    warn "  ssh -T git@github.com"
-    warn "Reload shell when done: source ~/.zshrc"
+    warn "If this is a new Mac, finish local auth/pairing:"
+    warn "  1. SSH/GitHub: gh auth login (or add ~/.ssh/id_ed25519 to GitHub)"
+    warn "  2. Secrets: fill $DOTFILES_DIR/secrets.sh (ANTHROPIC_API_KEY, etc.)"
+    warn "  3. Browse extension: run 'browse install' or 'browse pair' after adding the Chrome extension"
+    warn "  4. Reload shell: source ~/.zshrc"
 }
 
 run_all() {
@@ -162,6 +233,12 @@ main() {
             ;;
         post)
             run_post
+            ;;
+        pstack)
+            run_pstack
+            ;;
+        skills)
+            run_skills
             ;;
         -h|--help|help)
             usage

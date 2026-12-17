@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Base Claude account for T3 (binary path of the default Claude instance): supply the API key via env,
+# since T3/the SDK pass their own --settings, which would override a --settings flag here.
+export ANTHROPIC_API_KEY="$("$HOME/.claude/base-api-key.sh")"
+exec "$HOME/.local/bin/claude" "$@"

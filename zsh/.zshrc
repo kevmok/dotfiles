@@ -1,15 +1,21 @@
 # Load homebrew env
-eval "$(brew shellenv)"
+if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+elif command -v brew &>/dev/null; then
+    eval "$(brew shellenv)"
+fi
 
 # ══════════════════════════════════════════════════════════════════════════════
 # Antidote Plugin Manager
 # ══════════════════════════════════════════════════════════════════════════════
-source ~/.antidote/antidote.zsh
-antidote load ~/dotfiles/zsh/zsh_plugins.txt
+if [[ -f "$HOME/.antidote/antidote.zsh" ]]; then
+    source "$HOME/.antidote/antidote.zsh"
+    antidote load "$HOME/dotfiles/zsh/zsh_plugins.txt"
+fi
 
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
+[[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
 # <<< grok installer <<<
 
 # ------------------------------
@@ -44,6 +50,7 @@ SAVEHIST=50000
 typeset -U path  # Remove duplicates from PATH
 
 path=(
+    "$HOME/.local/bin"
     "/opt/homebrew/bin"
     "$HOME/.pyenv/bin"
     "$HOME/.bun/bin"
@@ -122,42 +129,38 @@ if command -v pyenv &>/dev/null; then
     eval "$(pyenv init -)"
 fi
 
+# mise
+if command -v mise &>/dev/null; then
+    eval "$(mise activate zsh)"
+fi
+
 # Bun completions
 [[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
 
 # Jujutsu completions
-source <(COMPLETE=zsh jj 2>/dev/null) || true
+if command -v jj &>/dev/null; then
+    source <(COMPLETE=zsh jj 2>/dev/null) || true
+fi
 
-source <(fzf --zsh)           # fzf key bindings (Ctrl+R etc.)
-eval "$(zoxide init zsh)"     # zoxide
-eval "$(atuin init zsh)"      # Atuin history
-eval "$(starship init zsh)"   # Starship prompt
+command -v fzf &>/dev/null && source <(fzf --zsh)           # fzf key bindings (Ctrl+R etc.)
+command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"  # zoxide
+command -v atuin &>/dev/null && eval "$(atuin init zsh)"    # Atuin history
+command -v starship &>/dev/null && eval "$(starship init zsh)" # Starship prompt
 
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# opencode
-export PATH=/Users/kevin/.opencode/bin:$PATH
-
-. "$HOME/.local/bin/env"
-
-# Ensure ~/.local/bin is on PATH (browse, node, uv)
-export PATH="$HOME/.local/bin:$PATH"
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # >>> railway initialize >>>
-source "$HOME/.railway/env"
+[[ -f "$HOME/.railway/env" ]] && source "$HOME/.railway/env"
 # <<< railway initialize <<<
 
 # Entire CLI shell completion
-source <(entire completion zsh)
-
-# bun completions
-[ -s "/Users/kevin/.bun/_bun" ] && source "/Users/kevin/.bun/_bun"
+if command -v entire &>/dev/null; then
+    source <(entire completion zsh)
+fi
 
 # Base Claude account (no CLAUDE_CONFIG_DIR) authenticates with the API key; other accounts keep their login.
 # ANTHROPIC_API_KEY (from secrets.sh) is hidden from claude so it never prompts; base gets the key via apiKeyHelper.
@@ -165,7 +168,3 @@ claude() {
   if [[ -z $CLAUDE_CONFIG_DIR ]]; then ANTHROPIC_API_KEY= command claude --settings ~/.claude/base-auth.json "$@"
   else ANTHROPIC_API_KEY= command claude "$@"; fi
 }
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/kevin/.local/bin:$PATH"

@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Manage extra Claude Code accounts. Each account is a CLAUDE_CONFIG_DIR under
+# ~/.config/claude-accounts/<name> holding its own login and .claude.json; the
+# shared setup below is symlinked from ~/.claude so every account sees it.
+set -euo pipefail
+
+BASE="$HOME/.claude"
+ROOT="$HOME/.config/claude-accounts"
+SHARED="CLAUDE.md pstack-models.md settings.json plugins skills agents commands projects orchestrate"
+
+usage() {
+  cat <<EOF
+usage: claude-account <command> [name]
+  add <name>     create the account folder, link shared setup, open claude to /login
+  run <name> ... run claude as that account (extra args pass through)
+  shell <name>   open a shell with CLAUDE_CONFIG_DIR set to that account
+  link <name>    create or repair the folder and shared links without opening claude
+  sync [name]    merge base MCP servers (user and project scope) in; all accounts if no name
+  list           show every account, its folder, and its logged-in email
+EOF
+  exit 1
+}
+
+dir_for() {
+  [[ "${1:-}" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "name must be lowercase letters, digits, dashes" >&2; exit 1; }
+  echo "$ROOT/$1"
+}
+
+email_in() {
+  python3 - "$1" <<'PY' 2>/dev/null || echo "(not logged in)"
+import json, sys
+acct = json.load(open(sys.argv[1])).get("oauthAccount") or {}
+print(acct.get("emailAddress") or "(not logged in)")
+PY
+}
+
+link_shared() {
+  local dir="$1" f
+  for f in $SHARED; do
+    [ -e "$BASE/$f" ] || continue
+    if [ -e "$dir/$f" ] && [ ! -L "$dir/$f" ]; then
+      echo "skip $f: $dir/$f is a real file, not a link" >&2
+      continue
+    fi
+    ln -sfn "$BASE/$f" "$dir/$f"
+  done
+}
+
+# Merge MCP config from the base account into this account's .claude.json:
+# user-scope mcpServers plus each project's mcpServers and .mcp.json approvals.
+# Base wins on name clashes; servers only this account has are kept. Logins and
+# other per-account state are left alone.
+sync_config() {
+  local dir="$1"
+  python3 - "$HOME/.claude.json" "$dir/.claude.json" <<'PY'
+import json, os, sys, tempfile
+src, dst = sys.argv[1], sys.argv[2]
+if not os.path.exists(src):
+    sys.exit()
+base = json.load(open(src))
+cfg = json.load(open(dst)) if os.path.exists(dst) else {}
+before = json.dumps(cfg, sort_keys=True)
+
+cfg["mcpServers"] = {**cfg.get("mcpServers", {}), **base.get("mcpServers", {})}
+projects = cfg.setdefault("projects", {})
+for path, bp in base.get("projects", {}).items():
+    approvals = {k: bp[k] for k in ("enabledMcpjsonServers", "disabledMcpjsonServers", "disabledMcpServers") if bp.get(k)}
+    if not bp.get("mcpServers") and not approvals:
+        continue
+    p = projects.setdefault(path, {})
+    p["mcpServers"] = {**(p.get("mcpServers") or {}), **(bp.get("mcpServers") or {})}
+    p.update(approvals)
+
+if json.dumps(cfg, sort_keys=True) == before:
+    sys.exit()
+fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dst), prefix=".claude.json.")
+with os.fdopen(fd, "w") as f:
+    json.dump(cfg, f, indent=2)
+os.chmod(tmp, 0o600)
+os.replace(tmp, dst)
+PY
+}
+
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  add)
+    dir=$(dir_for "${1:-}")
+    mkdir -p "$dir"
+    link_shared "$dir"
+    sync_config "$dir"
+    echo "created $dir"
+    echo "run /login with the account for '$1', then quit"
+    CLAUDE_CONFIG_DIR="$dir" exec claude
+    ;;
+  run)
+    dir=$(dir_for "${1:-}"); shift
+    [ -d "$dir" ] || { echo "no account '$(basename "$dir")'; run: claude-account add" >&2; exit 1; }
+    sync_config "$dir"
+    CLAUDE_CONFIG_DIR="$dir" exec claude "$@"
+    ;;
+  shell)
+    dir=$(dir_for "${1:-}")
+    [ -d "$dir" ] || { echo "no account '$(basename "$dir")'" >&2; exit 1; }
+    sync_config "$dir"
+    echo "CLAUDE_CONFIG_DIR=$dir (exit to leave)"
+    CLAUDE_CONFIG_DIR="$dir" exec "${SHELL:-/bin/zsh}" -i
+    ;;
+  link)
+    dir=$(dir_for "${1:-}")
+    mkdir -p "$dir"
+    link_shared "$dir"
+    sync_config "$dir"
+    ;;
+  sync)
+    if [ -n "${1:-}" ]; then
+      dir=$(dir_for "$1")
+      [ -d "$dir" ] || { echo "no account '$1'" >&2; exit 1; }
+      sync_config "$dir"
+    else
+      for dir in "$ROOT"/*/; do
+        [ "$(basename "$dir")" = bin ] && continue
+        sync_config "${dir%/}"
+      done
+    fi
+    ;;
+  list)
+    printf '%-10s %-45s %s\n' base "$BASE" "$(email_in "$HOME/.claude.json")"
+    for dir in "$ROOT"/*/; do
+      name=$(basename "$dir")
+      [ "$name" = bin ] && continue
+      printf '%-10s %-45s %s\n' "$name" "${dir%/}" "$(email_in "$dir/.claude.json")"
+    done
+    ;;
+  *) usage ;;
+esac

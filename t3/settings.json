@@ -1,0 +1,164 @@
+{
+  "favorites": [
+    {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "provider": "claudeAgent_claude_kmok",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "claudeAgent_claude_kmok",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "provider": "claudeAgent_claude_kmok",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-carbon"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol"
+    },
+    {
+      "provider": "antigravity",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    }
+  ],
+  "providerModelPreferences": {
+    "grok": {
+      "hiddenModels": [
+        "grok-4.6",
+        "grok-4.5",
+        "grok-build"
+      ],
+      "modelOrder": []
+    }
+  },
+  "storageCleanup": {
+    "worktreeAfterDays": 5,
+    "worktreeOnMerge": true
+  },
+  "fastWorktreeCheckout": true,
+  "defaultAutoPull": true,
+  "defaultModelSelection": {
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "projectSettingsOverrides": {},
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
+  "idleCompaction": "onReturn",
+  "autoResumeLimitedThreads": true,
+  "guestSharingEnabled": true,
+  "threadGroupsEnabled": true,
+  "workflowsEnabled": true,
+  "mcpGatewayEnabled": true,
+  "branchNamePrefix": "",
+  "removeAgentCreditsOnMerge": true,
+  "providerInstances": {
+    "claudeAgent_claude_kmok": {
+      "driver": "claudeAgent",
+      "displayName": "Claude-kmok",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "homePath": "~/.config/claude-accounts/kmok",
+        "idleCompaction": "beforeCacheExpires"
+      }
+    },
+    "cursor": {
+      "driver": "cursor",
+      "displayName": "Grok Build",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "binaryPath": "{{HOME}}/.claude/claude-base",
+        "idleCompaction": "beforeCacheExpires"
+      }
+    },
+    "opencode": {
+      "driver": "opencode",
+      "displayName": "OpenCode",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "codex": {
+      "driver": "codex",
+      "usageAccess": "allowed"
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true,
+      "usageAccess": "allowed"
+    }
+  },
+  "mcpServers": {
+    "browse": {
+      "enabled": true,
+      "transport": {
+        "type": "stdio",
+        "command": "{{HOME}}/.local/bin/browse",
+        "args": [
+          "mcp"
+        ],
+        "env": []
+      }
+    },
+    "executor": {
+      "enabled": true,
+      "transport": {
+        "type": "http",
+        "url": "https://mcp.executor.sh/mcp",
+        "headers": []
+      }
+    },
+    "open-pencil": {
+      "enabled": true,
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@open-pencil/mcp"
+        ],
+        "env": []
+      }
+    }
+  }
+}

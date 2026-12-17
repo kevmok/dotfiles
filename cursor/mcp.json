@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "plan": {
+      "url": "https://plan.agent-native.com/_agent-native/mcp"
+    },
+    "railway": {
+      "args": [
+        "mcp"
+      ],
+      "command": "railway"
+    },
+    "browse": {
+      "command": "{{HOME}}/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

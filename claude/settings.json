@@ -1,0 +1,71 @@
+{
+  "enabledPlugins": {
+    "pstack@cursor-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "hooks": {
+    "Elicitation": [
+      {
+        "matcher": "codex-cu",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/codex-cu/approvals_hook.py\" ] && /usr/bin/python3 -I \"$HOME/.claude/codex-cu/approvals_hook.py\" || true",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "matcher": "codex-cu",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/codex-cu/approvals_hook.py\" ] && /usr/bin/python3 -I \"$HOME/.claude/codex-cu/approvals_hook.py\" || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/codex-cu/stop_hook.py\" ] && /usr/bin/python3 -I \"$HOME/.claude/codex-cu/stop_hook.py\" || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/claude-account\" sync >/dev/null 2>&1 || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "theme": "auto"
+}
