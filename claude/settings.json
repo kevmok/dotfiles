@@ -67,5 +67,6 @@
       }
     ]
   },
-  "theme": "auto"
+  "theme": "auto",
+  "cleanupPeriodDays": 365
 }
