@@ -213,6 +213,28 @@ link "$DOTFILES/codex/keybindings.json" "$HOME/.codex/keybindings.json"
 info "Setting up gemini / antigravity..."
 link "$DOTFILES/gemini/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
 
+# Keep every prompt; the default drops all but the newest 2,000. Merged so trusted folders survive.
+python3 - "$HOME/.gemini/antigravity-cli/settings.json" <<'PY'
+from pathlib import Path
+import json, sys
+path = Path(sys.argv[1])
+settings = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+if settings.get("historySize") != -1:
+    settings["historySize"] = -1
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+PY
+
+# Archive conversations every hour, because Antigravity deletes all but the newest 500.
+if [[ "$(uname)" == "Darwin" ]]; then
+    agent="$HOME/Library/LaunchAgents/com.kevmok.archive-antigravity.plist"
+    mkdir -p "$HOME/.local/share/agent-history"
+    copy_file "$DOTFILES/gemini/archive-antigravity.sh" "$HOME/.local/bin/archive-antigravity"
+    render_template "$DOTFILES/gemini/com.kevmok.archive-antigravity.plist" "$agent"
+    launchctl bootout "gui/$UID/com.kevmok.archive-antigravity" 2>/dev/null || true
+    launchctl bootstrap "gui/$UID" "$agent" || warn "Could not start the Antigravity archive job"
+fi
+
 # ─────────────────────────────────────────
 # Sync pstack models across harnesses
 # ─────────────────────────────────────────
